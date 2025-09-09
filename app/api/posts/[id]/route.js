@@ -17,7 +17,7 @@ export async function GET(req, { params }) {
 
 // PUT - Updating a Single Post
 export async function PUT(req, { params }) {
-    const { id } = params;
+    const { id } = await params;
     await connectDB();
     const data = await req.json();
     try {
@@ -30,7 +30,7 @@ export async function PUT(req, { params }) {
 
 // DELETE - Deleting a Single Post
 export async function DELETE(req, { params }) {
-    const { id } = params;
+    const { id } = await params;
     await connectDB();
     try {
         await Post.findByIdAndDelete(id);
